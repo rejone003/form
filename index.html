@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUET CTF Registration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-wrapper">
+            <div class="header">
+                <h1>RUET CTF Registration</h1>
+                <p>Join the exciting Capture The Flag competition!</p>
+            </div>
+            
+            <form id="registrationForm" class="registration-form">
+                <div class="form-group">
+                    <label for="teamName">Team Name *</label>
+                    <input type="text" id="teamName" name="teamName" required>
+                    <span class="error-message" id="teamNameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="captainName">Team Captain Name *</label>
+                    <input type="text" id="captainName" name="captainName" required>
+                    <span class="error-message" id="captainNameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="captainEmail">Captain Email *</label>
+                    <input type="email" id="captainEmail" name="captainEmail" required>
+                    <span class="error-message" id="captainEmailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="captainPhone">Captain Phone Number *</label>
+                    <input type="tel" id="captainPhone" name="captainPhone" required>
+                    <span class="error-message" id="captainPhoneError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="institution">Institution *</label>
+                    <input type="text" id="institution" name="institution" required>
+                    <span class="error-message" id="institutionError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="teamSize">Team Size *</label>
+                    <select id="teamSize" name="teamSize" required>
+                        <option value="">Select team size</option>
+                        <option value="1">1 Member</option>
+                        <option value="2">2 Members</option>
+                        <option value="3">3 Members</option>
+                        <option value="4">4 Members</option>
+                    </select>
+                    <span class="error-message" id="teamSizeError"></span>
+                </div>
+
+                <div class="form-group" id="memberNamesGroup" style="display: none;">
+                    <label for="memberNames">Other Team Members (comma separated)</label>
+                    <textarea id="memberNames" name="memberNames" rows="3" placeholder="Enter names separated by commas"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Experience Level *</label>
+                    <select id="experience" name="experience" required>
+                        <option value="">Select experience level</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                        <option value="expert">Expert</option>
+                    </select>
+                    <span class="error-message" id="experienceError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialties">Areas of Interest (Check all that apply)</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="specialties" value="web">
+                            <span class="checkmark"></span>
+                            Web Security
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="specialties" value="crypto">
+                            <span class="checkmark"></span>
+                            Cryptography
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="specialties" value="reverse">
+                            <span class="checkmark"></span>
+                            Reverse Engineering
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="specialties" value="forensics">
+                            <span class="checkmark"></span>
+                            Digital Forensics
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="specialties" value="pwn">
+                            <span class="checkmark"></span>
+                            Binary Exploitation
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="motivation">Why do you want to participate? (Optional)</label>
+                    <textarea id="motivation" name="motivation" rows="4" placeholder="Tell us about your motivation..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <span class="checkmark"></span>
+                        I agree to the terms and conditions of the CTF competition *
+                    </label>
+                    <span class="error-message" id="termsError"></span>
+                </div>
+
+                <button type="submit" class="submit-btn">Register Team</button>
+            </form>
+
+            <div id="successMessage" class="success-message" style="display: none;">
+                <h3>Registration Successful!</h3>
+                <p>Your team has been registered for the RUET CTF. Check your email for confirmation details.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
